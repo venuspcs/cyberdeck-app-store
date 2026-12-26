@@ -1,0 +1,9 @@
+[Unit]
+Description=Cyberdeck App Store background update check
+Documentation=https://www.veteranprepper.org
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/cyberdeck-app-store --check-updates-bg
+Nice=10
+IOSchedulingClass=idle

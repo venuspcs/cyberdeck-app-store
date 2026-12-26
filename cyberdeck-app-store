@@ -1,0 +1,13 @@
+#!/bin/sh
+# Cyberdeck App Store launcher. Finds its own install folder (system or user install).
+SELF=$(readlink -f "$0" 2>/dev/null || echo "$0")
+DIR=$(dirname "$SELF")
+for lib in "$DIR/../lib/cyberdeck-app-store" "$DIR/../share/cyberdeck-app-store" "/usr/lib/cyberdeck-app-store"; do
+  if [ -d "$lib/cyberdeck_app_store" ]; then
+    PYTHONPATH="$lib${PYTHONPATH:+:$PYTHONPATH}"
+    export PYTHONPATH
+    exec python3 -m cyberdeck_app_store "$@"
+  fi
+done
+echo "Cyberdeck App Store files are missing." >&2
+exit 1

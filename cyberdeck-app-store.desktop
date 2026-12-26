@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Cyberdeck App Store
+GenericName=App Store
+Comment=Apps, app updates and system updates for Cyberdeck OS in one place
+Exec=cyberdeck-app-store
+Icon=cyberdeck-app-store
+Terminal=false
+Categories=System;PackageManager;
+Keywords=store;apps;install;updates;flatpak;apk;
+StartupNotify=true
+StartupWMClass=cyberdeck-app-store
