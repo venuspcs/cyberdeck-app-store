@@ -19,6 +19,26 @@ Richard Colbert, a disabled Navy vet, makes Cyberdeck App Store and Cyberdeck OS
 - **Fits each edition.** The store hides what a system cannot use, so Lite and Raspberry Pi systems see only what fits them.
 - **Light and dark themes.** Follow the system, or pick Light or Dark.
 
+## Screenshots
+
+These screenshots show Cyberdeck App Store 1.0.2 running on Linux.
+
+**Cyberdeck category, light mode.** The Cyberdeck category comes first and lists every VeteranPrepper release from the signed Unified Release System feed.
+
+![Cyberdeck App Store 1.0.2 on Linux, Cyberdeck category in light mode](https://raw.githubusercontent.com/venuspcs/cyberdeck-app-store/main/screenshots/linux-cyberdeck-category-light.png)
+
+**Cyberdeck category, dark mode.**
+
+![Cyberdeck App Store 1.0.2 on Linux, Cyberdeck category in dark mode](https://raw.githubusercontent.com/venuspcs/cyberdeck-app-store/main/screenshots/linux-cyberdeck-category-dark.png)
+
+**Updates, light mode.** App updates, system updates and every VeteranPrepper release show in one view.
+
+![Cyberdeck App Store 1.0.2 on Linux, Updates view in light mode](https://raw.githubusercontent.com/venuspcs/cyberdeck-app-store/main/screenshots/linux-updates-light.png)
+
+**Updates, dark mode.**
+
+![Cyberdeck App Store 1.0.2 on Linux, Updates view in dark mode](https://raw.githubusercontent.com/venuspcs/cyberdeck-app-store/main/screenshots/linux-updates-dark.png)
+
 ## Install
 
 Download the packages from the [latest release](https://github.com/venuspcs/cyberdeck-app-store/releases/latest).
