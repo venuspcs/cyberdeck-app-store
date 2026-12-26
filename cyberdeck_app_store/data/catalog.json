@@ -121,16 +121,46 @@
       "suite": true,
       "featured": true,
       "category": "suite",
-      "kind": "coming-soon",
+      "kind": "archive",
       "tagline": "Encrypted backups and restore for switching to Cyberdeck OS",
-      "summary": "CyberVault makes encrypted backups to USB, disc, NAS or cloud storage, and restores them, so moving from Windows to Cyberdeck OS stays simple. It joins the store when its public release is ready.",
+      "summary": "CyberVault makes encrypted backups to USB, disc, NAS or cloud storage, and restores them, so moving from Windows to Cyberdeck OS stays simple. It installs for your user account with no admin password.",
       "developer": "VeteranPrepper",
       "license": "Free",
-      "homepage": "https://www.veteranprepper.org",
-      "version": "",
+      "homepage": "https://github.com/venuspcs/cybervault",
+      "version": "1.0.0",
       "icon": "🔐",
       "color": "#8a4b08",
-      "artifacts": {}
+      "artifacts": {
+        "x86_64": {
+          "format": "tar-installer",
+          "filename": "CyberVault-1.0.0-linux-x86_64-store.tar.gz",
+          "url": "https://github.com/venuspcs/cybervault/releases/download/v1.0.0/CyberVault-1.0.0-linux-x86_64-store.tar.gz",
+          "sha256": "d538d804a12379f3eebba54484af27f652549189fb782b7dd6f4f403a129bb1f",
+          "size": 10191042,
+          "installer": "install.sh"
+        },
+        "aarch64": {
+          "format": "tar-installer",
+          "filename": "CyberVault-1.0.0-linux-arm64-store.tar.gz",
+          "url": "https://github.com/venuspcs/cybervault/releases/download/v1.0.0/CyberVault-1.0.0-linux-arm64-store.tar.gz",
+          "sha256": "1bad5c480bdf0518a4cdd26b60fc626eec6dbd40f1a1b6d6204ee4a763466253",
+          "size": 9831299,
+          "installer": "install.sh"
+        },
+        "pi": {
+          "format": "tar-installer",
+          "filename": "CyberVault-1.0.0-linux-arm64-store.tar.gz",
+          "url": "https://github.com/venuspcs/cybervault/releases/download/v1.0.0/CyberVault-1.0.0-linux-arm64-store.tar.gz",
+          "sha256": "1bad5c480bdf0518a4cdd26b60fc626eec6dbd40f1a1b6d6204ee4a763466253",
+          "size": 9831299,
+          "installer": "install.sh"
+        }
+      },
+      "detect_paths": [
+        "~/.local/share/cybervault-app/VERSION",
+        "/usr/share/doc/cybervault/VERSION"
+      ],
+      "detect_version_regex": "([0-9]+\\.[0-9]+\\.[0-9]+[0-9A-Za-z.-]*)"
     },
     {
       "id": "the-neighborhood",

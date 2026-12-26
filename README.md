@@ -6,7 +6,7 @@ Richard Colbert, a disabled Navy vet, makes Cyberdeck App Store and Cyberdeck OS
 
 ## Features
 
-- **Cyberdeck category first.** The Cyberdeck category lists the apps from the VeteranPrepper / Cyberdeck workshop: AIME 3.5.0, CyberShield 1.4.1, CyberNAS 1.0.0, CyberVault, The Neighborhood (Android), RootVault 2.2.1 and LinMuse.ai 0.1.0.
+- **Cyberdeck category first.** The Cyberdeck category lists the apps from the VeteranPrepper / Cyberdeck workshop: AIME 3.5.0, CyberShield 1.4.1, CyberNAS 1.0.0, CyberVault 1.0.0, The Neighborhood (Android), RootVault 2.2.1 and LinMuse.ai 0.1.0.
 - **Every repo in one view.** Categories browse Debian (APT) packages and Flatpak apps from Flathub side by side, with a source filter and one search box across all sources.
 - **Updates in one place.** App updates and system updates show together. Nothing installs until you choose an update button, and admin actions ask for your password only then.
 - **Live update progress.** After the password is accepted, the progress panel shows live apt and Flatpak output, and a missed status check retries instead of freezing the display.
@@ -25,14 +25,14 @@ Download the packages from the [latest release](https://github.com/venuspcs/cybe
 ### Debian package (needs an admin password)
 
 ```sh
-sudo apt install ./cyberdeck-app-store_1.0.0_all.deb
+sudo apt install ./cyberdeck-app-store_1.0.1_all.deb
 ```
 
 ### User install (no admin password)
 
 ```sh
-tar -xzf cyberdeck-app-store-1.0.0-user.tar.gz
-cd cyberdeck-app-store-1.0.0
+tar -xzf cyberdeck-app-store-1.0.1-user.tar.gz
+cd cyberdeck-app-store-1.0.1
 ./install-user.sh
 ```
 
@@ -48,7 +48,7 @@ Open **Cyberdeck App Store** from the application menu, or run `cyberdeck-app-st
 ## Verify your download
 
 ```sh
-sha256sum -c cyberdeck-app-store-1.0.0-SHA256SUMS --ignore-missing
+sha256sum -c cyberdeck-app-store-1.0.1-SHA256SUMS --ignore-missing
 ```
 
 ## Command line
@@ -62,7 +62,7 @@ cyberdeck-app-store --check-updates
 
 ## Source
 
-`cyberdeck-app-store-1.0.0-source.tar.gz` holds the full source. To run it from the source folder:
+`cyberdeck-app-store-1.0.1-source.tar.gz` holds the full source. To run it from the source folder:
 
 ```sh
 python3 -m cyberdeck_app_store --check-catalog
