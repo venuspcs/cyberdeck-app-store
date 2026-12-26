@@ -343,12 +343,27 @@ def check_updates(env):
                 result["flatpak_apps"].append({"name": (parts[2].strip() if len(parts) > 2 and parts[2].strip() else parts[0].strip()),
                                                "id": parts[0].strip(), "new": parts[1].strip() if len(parts) > 1 else "",
                                                "source": "Flatpak"})
+    result["releases"] = []
     try:
+        from . import release_feed
+        release_feed.refresh_feed()
         cat = core.load_catalog()
-        for item in core.describe_apps(cat, env):
+        described = core.describe_apps(cat, env)
+        for item in described:
             if item.get("update"):
                 result["apps"].append({"name": item["name"], "id": item["id"], "old": item["installed_version"],
                                        "new": item["version"], "source": "Cyberdeck Suite"})
+        from . import release_feed
+        if cat.get("feed_error"):
+            result["notes"].append(cat["feed_error"])
+        result["releases"] = release_feed.release_updates(cat, described)
+        result["feed_generated_at"] = cat.get("feed_generated_at", "")
+        result["feed_source"] = cat.get("feed_source", "")
+        result["feed_ok"] = bool(cat.get("feed_products")) and not cat.get("feed_error")
+        for r in result["releases"]:
+            if r["status"] == "update" and not any(a["id"] == r["id"] for a in result["apps"]):
+                result["apps"].append({"name": r["name"], "id": r["id"], "old": r["installed"], "new": r["latest"],
+                                       "source": "Cyberdeck Suite"})
     except core.CatalogError as e:
         result["notes"].append(str(e))
     return result

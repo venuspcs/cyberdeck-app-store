@@ -67,7 +67,7 @@ DEB_SECTION = {
     "utils": "utilities", "x11": "utilities", "fonts": "utilities", "accessibility": "utilities",
 }
 
-INDEX_VERSION = 3
+INDEX_VERSION = 4
 STATE = {"status": "idle", "index": None, "built_at": 0, "error": "", "progress": ""}
 LOCK = threading.Lock()
 
@@ -279,6 +279,14 @@ def _stamp():
         except OSError:
             pass
     h.update(str(INDEX_VERSION).encode())
+    feed_paths = [core.PKG_DIR / "data" / "catalog.json", core.PKG_DIR / "data" / "release-catalog.json",
+                  core.cache_dir() / "release-feed" / "release-catalog.json", core.PKG_DIR / "VERSION"]
+    for p in feed_paths:
+        try:
+            st = os.stat(p)
+            h.update(("%s:%d:%d;" % (p, st.st_mtime_ns, st.st_size)).encode())
+        except OSError:
+            pass
     return h.hexdigest()
 
 
@@ -297,7 +305,7 @@ def build_index(env, catalog):
         for a in catalog["apps"]:
             if not a.get("suite"):
                 continue
-            if not core.app_visible(a, env):
+            if not core.app_visible(a, env) and not (a.get("suite") and a.get("kind") == "apk"):
                 continue
             if a.get("package"):
                 suite_pkgs.add(a["package"])

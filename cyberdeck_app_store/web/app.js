@@ -21,7 +21,21 @@
   S.browse = { key: "", items: [], total: 0, loading: false, status: "", source: "", appsOnly: true, seq: 0 };
   S.index = null;
   S.detailItem = null;
-  var KIND_LABEL = { "flatpak-bundle": "Flatpak", "flatpak": "Flatpak", "deb": "Debian package", "tar-installer": "Linux archive", "apk": "Android APK", "coming-soon": "Coming soon", "": "" };
+  var KIND_LABEL = { "flatpak-bundle": "Flatpak", "flatpak": "Flatpak", "deb": "Debian package", "tar-installer": "Linux archive", "apk": "Android APK", "coming-soon": "Coming soon", "extension": "Browser extension", "bot": "Bot", "link": "Release", "": "" };
+  var TYPE_LABEL = { software: "Software", os: "Operating system", mobile: "Mobile / web app", extension: "Browser extension", bot: "Bot" };
+  var TYPE_ORDER = ["software", "os", "mobile", "extension", "bot"];
+  S.releaseType = "all";
+
+  function typeBadge(a) {
+    if (!a.suite || !a.release_type) return null;
+    return el("span", { class: "badge type type-" + a.release_type, text: TYPE_LABEL[a.release_type] || "Release" });
+  }
+
+  function kindText(a) {
+    if (a.kind === "link" && a.format !== "apk") return TYPE_LABEL[a.release_type] || "Release";
+    if (a.kind === "bot" && (a.download_url || "").indexOf("https://github.com/") === 0) return "Bot · Flatpak";
+    return KIND_LABEL[a.format] || KIND_LABEL[a.kind] || "";
+  }
 
   function api(path, opts) {
     opts = opts || {};
@@ -135,7 +149,8 @@
 
   function card(a) {
     var foot = el("div", { class: "card-foot" }, [
-      el("span", { class: "badge kind", text: KIND_LABEL[a.format] || KIND_LABEL[a.kind] || "" }),
+      el("span", { class: "badge kind", text: kindText(a) }),
+      kindText(a).indexOf(TYPE_LABEL[a.release_type] || "\u0000") === 0 ? null : typeBadge(a),
       statusBadge(a)
     ]);
     var c = el("button", { type: "button", class: "card", onclick: function () { go("detail", null, a.id); }, "aria-label": a.name + ". " + a.tagline }, [
@@ -283,6 +298,19 @@
     return f;
   }
 
+  function releaseTypeFilters(items) {
+    var f = el("div", { class: "filters", role: "group", "aria-label": "Filter Cyberdeck releases by type" });
+    var opts = [{ id: "all", label: "All releases" }].concat(TYPE_ORDER.map(function (t) { return { id: t, label: TYPE_LABEL[t] }; }));
+    opts.forEach(function (o) {
+      var n = o.id === "all" ? items.length : items.filter(function (a) { return (a.release_type || "software") === o.id; }).length;
+      if (o.id !== "all" && !n) return;
+      var b = el("button", { type: "button", class: "chip", text: o.label + " (" + n + ")", "aria-pressed": S.releaseType === o.id ? "true" : "false", onclick: function () { S.releaseType = o.id; render(); } });
+      b.dataset.rtype = o.id;
+      f.appendChild(b);
+    });
+    return f;
+  }
+
   function browseResults(c) {
     var b = S.browse;
     if (b.key !== browseKey() && !b.loading) { loadBrowse(false); }
@@ -292,6 +320,22 @@
     }
     if (!b.items.length) {
       c.appendChild(el("div", { class: "empty", text: S.view === "search" ? "Nothing matches “" + S.query + "”. Try a shorter word or another source." : "Nothing shows in this category yet." }));
+      return;
+    }
+    if (S.view === "category" && S.category === "cyberdeck") {
+      c.appendChild(releaseTypeFilters(b.items));
+      var shown = b.items.filter(function (a) { return S.releaseType === "all" || (a.release_type || "software") === S.releaseType; });
+      TYPE_ORDER.forEach(function (t) {
+        var group = shown.filter(function (a) { return (a.release_type || "software") === t; });
+        if (!group.length) return;
+        var g = el("div", { class: "grid" });
+        group.forEach(function (a) { g.appendChild(browseCard(a)); });
+        c.appendChild(el("section", { class: "section release-group", "aria-labelledby": "rg-" + t }, [
+          el("div", { class: "section-head" }, [el("h2", { id: "rg-" + t, text: TYPE_LABEL[t] }), el("span", { class: "muted", text: group.length + (group.length === 1 ? " release" : " releases") })]),
+          g
+        ]));
+      });
+      c.appendChild(el("p", { class: "muted mt32", text: "Showing " + shown.length + " of " + b.total + " Cyberdeck releases from the signed Unified Release System feed." }));
       return;
     }
     var g = el("div", { class: "grid" });
@@ -433,7 +477,18 @@
       wrap.appendChild(el("button", { type: "button", class: "btn", text: "Coming soon", disabled: "" }));
       return wrap;
     }
+    if (a.kind === "extension" || a.kind === "bot" || a.kind === "link") {
+      var dl = a.kind === "bot" && !(a.download_url || "").startsWith("https://github.com/") ? "Open bot" : (a.kind === "extension" ? "Get extension" : "Get download");
+      wrap.appendChild(el("button", { type: "button", class: "btn primary", text: dl, "data-action": "open-download", onclick: function () { api("/api/open-download", { method: "POST", body: { id: a.id } }); } }));
+      if (a.homepage) wrap.appendChild(el("button", { type: "button", class: "btn", text: "Website", onclick: function () { api("/api/open-homepage", { method: "POST", body: { id: a.id } }); } }));
+      return wrap;
+    }
     var busy = !!S.job;
+    if (a.feed_newer && a.update) {
+      wrap.appendChild(el("button", { type: "button", class: "btn primary", text: "Get update", "data-action": "open-download", onclick: function () { api("/api/open-download", { method: "POST", body: { id: a.id } }); } }));
+      if (a.homepage) wrap.appendChild(el("button", { type: "button", class: "btn", text: "Website", onclick: function () { api("/api/open-homepage", { method: "POST", body: { id: a.id } }); } }));
+      return wrap;
+    }
     if (a.update) {
       wrap.appendChild(el("button", { type: "button", class: "btn primary", text: "Update", "data-action": "update", disabled: busy ? "" : null, onclick: function () { startJob("/api/update-app", { id: a.id }); } }));
     } else if (!a.installed) {
@@ -458,7 +513,7 @@
     var sub = [a.developer, a.version ? "Version " + a.version : ""].filter(Boolean).join(" · ");
     c.appendChild(el("div", { class: "detail-head" }, [
       icon(a, true),
-      el("div", { class: "detail-title" }, [el("h1", { text: a.name }), el("div", { class: "muted", text: a.tagline }), el("div", { class: "muted", text: sub }), el("div", { class: "badge-row" }, [statusBadge(a)])]),
+      el("div", { class: "detail-title" }, [el("h1", { text: a.name }), el("div", { class: "muted", text: a.tagline }), el("div", { class: "muted", text: sub }), el("div", { class: "badge-row" }, [typeBadge(a), statusBadge(a)])]),
       actionButton(a)
     ]));
     if (S.job && S.job.appId === a.id) c.appendChild(jobPanel());
@@ -466,7 +521,8 @@
     c.appendChild(about);
     var dl = el("dl", { class: "meta" });
     function meta(k, v, mono) { if (!v) return; dl.appendChild(el("div", {}, [el("dt", { text: k }), el("dd", { class: mono ? "mono" : "", text: v })])); }
-    meta("Type", KIND_LABEL[a.format] || KIND_LABEL[a.kind] || a.kind);
+    meta("Type", kindText(a));
+    if (a.install_method) meta("How to install", a.install_method);
     meta("Source", a.source);
     meta("Latest version", a.version);
     meta("Version on this device", a.installed ? (a.installed_version || "On this device") : "Not on this device");
@@ -527,7 +583,7 @@
     S.updatesChecking = !!st.checking;
     if (typeof st.background_checks === "boolean") S.bgChecks = st.background_checks;
     if (st.cached) {
-      S.updates = { system: st.system || [], apps: st.apps || [], flatpak_apps: st.flatpak_apps || [], notes: st.notes || [],
+      S.updates = { system: st.system || [], apps: st.apps || [], flatpak_apps: st.flatpak_apps || [], notes: st.notes || [], releases: st.releases || [],
         checked_at: st.checked_at || "", checked_iso: st.checked_iso || "", source: st.source || "" };
     }
   }
@@ -585,6 +641,37 @@
     var suite = el("section", { class: "panel" }, [el("h2", { text: "Cyberdeck Suite updates" })]);
     if (u.apps.length) suite.appendChild(updateRows(u.apps, true)); else suite.appendChild(el("p", { class: "muted", text: "✓ Cyberdeck Suite apps are up to date." }));
     c.appendChild(suite);
+    var rel = el("section", { class: "panel" }, [el("h2", { text: "All VeteranPrepper releases" })]);
+    rel.appendChild(el("p", { class: "muted", text: "Every release from the signed Unified Release System feed: software, Cyberdeck OS, mobile apps, browser extensions and bots. The store downloads the newest signed feed when it checks for updates." }));
+    var rows = u.releases || [];
+    if (!rows.length) rel.appendChild(el("p", { class: "muted", text: "The release feed is not loaded." }));
+    var relList = null;
+    rows.forEach(function (r) {
+      var st = r.status === "update" ? "⬆ Update ready: " + r.installed + " → " + r.latest
+        : r.status === "current" ? "✓ Up to date" + (r.installed ? " (" + r.installed + ")" : "")
+        : r.status === "hosted" ? "Updates on its host"
+        : (r.latest ? "Latest " + r.latest : "Latest release");
+      if (!relList) { relList = el("ul", { class: "rows release-rows" }); rel.appendChild(relList); }
+      var label = r.status === "update" ? (r.action === "update" ? "Update" : "Get update") : (r.type === "bot" && (r.url || "").indexOf("https://github.com/") !== 0 ? "Open bot" : "Open");
+      var btn = el("button", { type: "button", class: "btn small" + (r.status === "update" ? " primary" : ""), text: label, "aria-label": label + " " + r.name, onclick: function () {
+        if (r.status === "update" && r.action === "update") startJob("/api/update-app", { id: r.id }, r.id);
+        else api("/api/open-download", { method: "POST", body: { id: r.id } }).then(function (res) { if (res && res.error) toast("The download page cannot open."); });
+      } });
+      if (r.status === "update" && r.action === "update" && S.job) btn.disabled = true;
+      relList.appendChild(el("li", {}, [
+        el("div", { class: "grow" }, [
+          el("div", { class: "row-name", text: r.name }),
+          el("div", { class: "muted", text: r.type_label + ((r.platforms || []).length ? " · " + r.platforms.join(", ") : "") + (r.installed && r.status !== "update" ? " · on this device: " + r.installed : "") })
+        ]),
+        el("span", { class: "badge status" + (r.status === "update" ? " upd" : (r.status === "current" ? " ok" : "")), text: st }),
+        btn
+      ]));
+    });
+    if (rows.length) {
+      var src = u.feed_source === "downloaded" ? "latest downloaded copy" : "copy bundled with this store";
+      rel.appendChild(el("p", { class: "muted mt8", text: rows.length + " releases · signed feed checked (Ed25519) · " + src + (u.feed_generated_at ? " from " + u.feed_generated_at.replace("T", " ").slice(0, 16) : "") }));
+    }
+    c.appendChild(rel);
     var sys = el("section", { class: "panel" }, [el("h2", { text: "System updates (Debian packages)" })]);
     if (!S.boot.env.apt) sys.appendChild(el("p", { class: "muted", text: "This system does not use apt." }));
     else if (u.system.length) sys.appendChild(updateRows(u.system, false)); else sys.appendChild(el("p", { class: "muted", text: "✓ No Debian package updates show in the current package lists." }));
@@ -639,8 +726,8 @@
     var box = el("div", { class: "prose" });
     box.appendChild(el("p", { text: "Cyberdeck App Store brings apps, app updates and system updates for Cyberdeck OS into one place. It works on Cyberdeck OS PCs and, where the edition supports it, on Cyberdeck OS Phone Edition." }));
     box.appendChild(el("p", { text: "The store lists Debian packages, Flatpak apps where Flatpak is on the system, and Android APKs where the edition supports Android apps. It hides what a system cannot use, so Lite and Raspberry Pi systems see only what fits them." }));
-    box.appendChild(el("p", { text: "The VeteranPrepper / Cyberdeck Suite comes first: AIME, CyberShield, CyberNAS, CyberVault, The Neighborhood, RootVault and LinMuse.ai." }));
-    box.appendChild(el("p", { text: "The catalog carries an Ed25519 signature, and the store checks it every time it loads. Every direct download passes a SHA-256 check before anything installs, and a file that fails the check never installs." }));
+    box.appendChild(el("p", { text: "The Cyberdeck category comes first and lists every VeteranPrepper release from the signed Unified Release System feed: software, Cyberdeck OS, mobile and web apps, browser extensions and bots." }));
+    box.appendChild(el("p", { text: "The catalog and the Unified Release System feed each carry an Ed25519 signature, and the store checks them every time it loads. The Updates view compares the version on this device with the latest version in the signed feed. Every direct download passes a SHA-256 check before anything installs, and a file that fails the check never installs." }));
     box.appendChild(el("p", { text: "Admin actions, such as installing a Debian package or updating the system, ask for your password only when you choose that action." }));
     box.appendChild(el("p", { text: "Discover stays on your system next to this store." }));
     box.appendChild(el("p", { text: "Richard, a disabled Navy vet, makes Cyberdeck OS and the Cyberdeck Suite." }));

@@ -209,7 +209,8 @@ def load_catalog(data_path=None):
         raise CatalogError("The catalog format is not supported.")
     for app in cat["apps"]:
         validate_app(app)
-    return cat
+    from . import release_feed
+    return release_feed.merge_feed(cat, data_path)
 
 
 def validate_app(app):
@@ -475,7 +476,16 @@ def save_installed_record(app_id, rec):
 
 
 def describe_apps(cat, env):
-    apps = [a for a in cat["apps"] if app_visible(a, env)]
+    apps = []
+    for a in cat["apps"]:
+        if app_visible(a, env):
+            apps.append(a)
+        elif a.get("suite") and a.get("kind") == "apk":
+            # Android apps stay listed on systems without Android support, as a download link,
+            # so the Cyberdeck category shows every release in the signed feed.
+            a = dict(a)
+            a["link_only"] = True
+            apps.append(a)
     fp = flatpak_installed()
     apt_pkgs = [a["package"] for a in apps if a["kind"] == "apt"]
     ai = apt_installed(apt_pkgs)
@@ -517,6 +527,14 @@ def describe_apps(cat, env):
                 item["installed_version"] = "" if v == "installed" else v
                 if v != "installed" and a.get("version") and _vkey(a["version"]) > _vkey(v):
                     item["update"] = True
+        elif a["kind"] == "apk" and a.get("link_only"):
+            item["kind"] = "link"
+            item["format"] = "apk"
+            item["feed"] = True
+            item["link_only"] = True
+            item["release_type"] = a.get("release_type", "mobile")
+            item["download_url"] = a.get("feed_download_url") or ((art or {}).get("url", ""))
+            item["source"] = "Android APK download from the signed release feed"
         elif a["kind"] == "apk":
             item["source"] = "Android APK from GitHub"
             rec = recs.get(a["id"])
@@ -526,6 +544,22 @@ def describe_apps(cat, env):
                 item["downloaded"] = True
         elif a["kind"] == "coming-soon":
             item["source"] = "Coming soon"
+        elif a["kind"] in ("extension", "bot", "link"):
+            item["source"] = {"extension": "Browser extension from the signed release feed",
+                              "bot": "Bot from the signed release feed"}.get(a["kind"], "Release from the signed release feed")
+            item["download_url"] = a.get("download_url", "")
+            item["release_type"] = a.get("release_type", "")
+            item["install_method"] = a.get("install_method", "")
+            item["sha256"] = a.get("sha256", "")
+            item["feed"] = True
+            item["platforms"] = a.get("platforms") or []
+        if a.get("suite"):
+            item["release_type"] = item.get("release_type") or a.get("release_type", "software")
+            if a.get("feed_newer"):
+                item["feed_newer"] = True
+                item["download_url"] = a.get("feed_download_url", "")
+            if a.get("feed_newer") and item["installed"] and item["installed_version"] and _vkey(a["version"]) > _vkey(item["installed_version"]):
+                item["update"] = True
         out.append(item)
     order = {a["id"]: i for i, a in enumerate(cat["apps"])}
     out.sort(key=lambda x: (not x["suite"], order[x["id"]] if x["suite"] else 0, x["name"].lower()))

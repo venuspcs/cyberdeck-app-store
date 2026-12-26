@@ -226,6 +226,33 @@ class Handler(BaseHTTPRequestHandler):
                         _open_url(hp)
                         return self._send(200, {"ok": True})
             return self._send(404, {"error": "No page"})
+        if path == "/api/open-download":
+            reload_catalog()
+            app_id = body.get("id")
+            target = None
+            for a in (State.catalog or {}).get("apps", []):
+                if a["id"] == app_id:
+                    target = a
+            feed_p = None
+            for fp in (State.catalog or {}).get("feed_products") or []:
+                if fp.get("id") == app_id:
+                    feed_p = fp
+            if target is not None or feed_p is not None:
+                from . import release_feed
+                u = ""
+                if feed_p is not None:
+                    u = release_feed._safe_url(feed_p.get("download_url")) or release_feed._safe_url(feed_p.get("release_url"))
+                if not u and target is not None:
+                    u = release_feed._safe_url(target.get("download_url")) or release_feed._safe_url(target.get("feed_download_url"))
+                    if not u:
+                        art = core.pick_artifact(target, core.detect_environment()) or {}
+                        u = release_feed._safe_url(art.get("url"))
+                    if not u:
+                        u = release_feed._safe_url(target.get("homepage"))
+                if u.startswith("https://"):
+                    _open_url(u)
+                    return self._send(200, {"ok": True})
+            return self._send(404, {"error": "No download"})
         if path in ("/api/install", "/api/remove", "/api/update-app", "/api/update-system", "/api/refresh"):
             reload_catalog()
             if path in ("/api/install", "/api/remove", "/api/update-app") and not State.catalog:
@@ -279,6 +306,8 @@ def serve(open_window=True):
     if State.start_view == "about":
         core.mark_first_run_done()
     reload_catalog()
+    from . import release_feed
+    release_feed.start_feed_refresh()
     actions.start_launch_check()
     index.start_indexing()
     srv = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
@@ -331,8 +360,13 @@ def cli(argv):
             print("CATALOG FAIL: %s" % e)
             return 1
         env = core.detect_environment()
-        vis = [a["id"] for a in cat["apps"] if core.app_visible(a, env)]
+        vis = [a["id"] for a in core.describe_apps(cat, env)]
         print("CATALOG OK: signature verified (Ed25519), %d apps, %d visible here" % (len(cat["apps"]), len(vis)))
+        if cat.get("feed_error"):
+            print("RELEASE FEED IGNORED: " + cat["feed_error"])
+        elif cat.get("feed_products"):
+            print("RELEASE FEED OK: signature verified (Ed25519), %d releases, %s copy from %s"
+                  % (len(cat["feed_products"]), cat.get("feed_source", "bundled"), cat.get("feed_generated_at", "")))
         print("visible: " + ", ".join(vis))
         return 0
     if "--detect" in argv:
