@@ -174,7 +174,7 @@
       "developer": "VeteranPrepper",
       "license": "Free",
       "homepage": "https://theneighborhood.site",
-      "version": "0.8.6.2",
+      "version": "1.0.0",
       "apk_package": "site.theneighborhood.app",
       "icon": "🏘️",
       "color": "#2e7d32",
@@ -182,9 +182,9 @@
         "any": {
           "format": "apk",
           "filename": "TheNeighborhood.apk",
-          "url": "https://github.com/venuspcs/the-neighborhood-android/releases/download/v0.8.6.2/TheNeighborhood.apk",
-          "sha256": "cca3d0cea46a67b8c4d7b0db476502389b3e44eba504be8652a34fe4b2076c18",
-          "size": 769765
+          "url": "https://github.com/venuspcs/the-neighborhood-android/releases/download/v1.0.0/TheNeighborhood.apk",
+          "sha256": "02e544ee0962d310673426e77ebabb4d74f5c8beb0abc82c81c7b45f16aae77c",
+          "size": 823013
         }
       }
     },
