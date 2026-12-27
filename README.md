@@ -1,5 +1,7 @@
 # Cyberdeck App Store
 
+> **[💖 Help me keep this free - Sponsor Now →](https://github.com/sponsors/venuspcs)**
+
 Cyberdeck App Store brings apps, app updates and system updates for Cyberdeck OS into one place. It runs on Cyberdeck OS PCs and, where the edition supports it, on Cyberdeck OS Phone Edition.
 
 Richard Colbert, a disabled Navy vet, makes Cyberdeck App Store and Cyberdeck OS, a free Linux desktop built on Debian.
