@@ -1,6 +1,6 @@
 {
   "schema": "unified-release-catalog/1",
-  "generated_at": "2026-12-29T03:33:46-06:00",
+  "generated_at": "2026-12-29T15:00:38-06:00",
   "publisher": "VeteranPrepper",
   "why_its_free": "https://www.veteranprepper.org/p/why-its-free.html",
   "signature": {
@@ -8,7 +8,7 @@
     "format": "detached 64-byte raw signature in release-catalog.json.sig over the exact bytes of release-catalog.json",
     "public_key": "keys/catalog-signing.pub"
   },
-  "count": 28,
+  "count": 29,
   "products": [
     {
       "id": "aime",
@@ -86,35 +86,35 @@
       "platforms": [
         "linux"
       ],
-      "version": "1.0.2",
+      "version": "1.1.0",
       "repo": "https://github.com/venuspcs/cyberdeck-app-store",
       "homepage": "https://www.veteranprepper.org/p/cyberdeck-os.html",
-      "download_url": "https://github.com/venuspcs/cyberdeck-app-store/releases/download/v1.0.2/cyberdeck-app-store_1.0.2_all.deb",
-      "install_method": "sudo apt install ./cyberdeck-app-store_1.0.2_all.deb",
+      "download_url": "https://github.com/venuspcs/cyberdeck-app-store/releases/download/v1.1.0/cyberdeck-app-store_1.1.0_all.deb",
+      "install_method": "sudo apt install ./cyberdeck-app-store_1.1.0_all.deb",
       "update_check": {
         "method": "github-release",
         "repo": "venuspcs/cyberdeck-app-store",
-        "latest_version": "1.0.2"
+        "latest_version": "1.1.0"
       },
-      "sha256": "9ad4950af4dc1c86c31924bb10009ad4819f655002cd26ce8fc4e5668bd38da8",
+      "sha256": "4c08171af723ca1a6ab2bb4f9d564e905d14717767336f73ce1131e491baa302",
       "artifacts": [
         {
-          "name": "cyberdeck-app-store_1.0.2_all.deb",
+          "name": "cyberdeck-app-store_1.1.0_all.deb",
           "platform": "linux",
           "arch": "all",
           "format": "deb",
-          "url": "https://github.com/venuspcs/cyberdeck-app-store/releases/download/v1.0.2/cyberdeck-app-store_1.0.2_all.deb",
-          "sha256": "9ad4950af4dc1c86c31924bb10009ad4819f655002cd26ce8fc4e5668bd38da8",
-          "size": 109548
+          "url": "https://github.com/venuspcs/cyberdeck-app-store/releases/download/v1.1.0/cyberdeck-app-store_1.1.0_all.deb",
+          "sha256": "4c08171af723ca1a6ab2bb4f9d564e905d14717767336f73ce1131e491baa302",
+          "size": 64164
         },
         {
-          "name": "cyberdeck-app-store-1.0.2-user.tar.gz",
+          "name": "cyberdeck-app-store-1.1.0-user.tar.gz",
           "platform": "linux",
           "arch": "all",
           "format": "tar-installer",
-          "url": "https://github.com/venuspcs/cyberdeck-app-store/releases/download/v1.0.2/cyberdeck-app-store-1.0.2-user.tar.gz",
-          "sha256": "f3f9e55b47907b02ff422759eff7e88b0988bedca21c479586c3523042351372",
-          "size": 118971
+          "url": "https://github.com/venuspcs/cyberdeck-app-store/releases/download/v1.1.0/cyberdeck-app-store-1.1.0-user.tar.gz",
+          "sha256": "c4d7408f45389e5ae3e2ed0dff8deebb3cff80a46117aa01d8b55db7d41cb189",
+          "size": 131929
         }
       ],
       "license": "Free",
@@ -123,9 +123,77 @@
         "suite": true,
         "kind": "deb"
       },
-      "release_tag": "v1.0.2",
-      "release_url": "https://github.com/venuspcs/cyberdeck-app-store/releases/tag/v1.0.2",
-      "published_at": "2026-12-26T17:57:25Z",
+      "release_tag": "v1.1.0",
+      "release_url": "https://github.com/venuspcs/cyberdeck-app-store/releases/tag/v1.1.0",
+      "published_at": "2026-12-29T09:33:52Z",
+      "prerelease": false
+    },
+    {
+      "id": "cyberdeck-password-manager",
+      "name": "Cyberdeck Password Manager",
+      "type": "software",
+      "platforms": [
+        "linux"
+      ],
+      "version": "1.0.0",
+      "repo": "https://github.com/venuspcs/cyberdeck-password-manager",
+      "homepage": "https://github.com/venuspcs/cyberdeck-password-manager",
+      "download_url": "https://github.com/venuspcs/cyberdeck-password-manager/releases/download/v1.0.0/org.cyberdeck.PasswordManager.flatpak",
+      "install_method": "flatpak install --user ./org.cyberdeck.PasswordManager.flatpak (x86_64), or flatpak install --user ./org.cyberdeck.PasswordManager-aarch64.flatpak (ARM64)",
+      "update_check": {
+        "method": "github-release",
+        "repo": "venuspcs/cyberdeck-password-manager",
+        "latest_version": "1.0.0"
+      },
+      "sha256": "1b0b229daa27c2cce6c2e1a5f3377cc62e6e0521a8873c6339c7c51edea92ecb",
+      "artifacts": [
+        {
+          "name": "org.cyberdeck.PasswordManager.flatpak",
+          "platform": "linux",
+          "arch": "x86_64",
+          "format": "flatpak-bundle",
+          "url": "https://github.com/venuspcs/cyberdeck-password-manager/releases/download/v1.0.0/org.cyberdeck.PasswordManager.flatpak",
+          "sha256": "1b0b229daa27c2cce6c2e1a5f3377cc62e6e0521a8873c6339c7c51edea92ecb",
+          "size": 6246648
+        },
+        {
+          "name": "org.cyberdeck.PasswordManager-aarch64.flatpak",
+          "platform": "linux",
+          "arch": "aarch64",
+          "format": "flatpak-bundle",
+          "url": "https://github.com/venuspcs/cyberdeck-password-manager/releases/download/v1.0.0/org.cyberdeck.PasswordManager-aarch64.flatpak",
+          "sha256": "87a32fa14d9857cb495f4e2f153a07bd1f9c2bfd6874d9d8b5e3c518c819c627",
+          "size": 5688824
+        },
+        {
+          "name": "cyberdeck-password-manager_1.0.0_amd64.deb",
+          "platform": "linux",
+          "arch": "amd64",
+          "format": "deb",
+          "url": "https://github.com/venuspcs/cyberdeck-password-manager/releases/download/v1.0.0/cyberdeck-password-manager_1.0.0_amd64.deb",
+          "sha256": "d653ee843e8fa98b30cc18ec4eb755f36d087b30aa11b397aef80e3160d47277",
+          "size": 68082
+        },
+        {
+          "name": "cyberdeck-password-manager_1.0.0_arm64.deb",
+          "platform": "linux",
+          "arch": "arm64",
+          "format": "deb",
+          "url": "https://github.com/venuspcs/cyberdeck-password-manager/releases/download/v1.0.0/cyberdeck-password-manager_1.0.0_arm64.deb",
+          "sha256": "630f3b78f79250275acde5d460d588c9560f3d68819dbdd6969122ea6bf1798f",
+          "size": 68086
+        }
+      ],
+      "license": "Free",
+      "summary": "Free, offline password manager for Linux with a local KDBX 4 vault, Secret Service daemon, browser extension and LAN sync.",
+      "store": {
+        "suite": true,
+        "kind": "flatpak",
+        "flatpak_id": "org.cyberdeck.PasswordManager"
+      },
+      "release_tag": "v1.0.0",
+      "release_url": "https://github.com/venuspcs/cyberdeck-password-manager/releases/tag/v1.0.0",
+      "published_at": "2026-12-29T20:59:30Z",
       "prerelease": false
     },
     {
@@ -214,6 +282,24 @@
           "url": "https://github.com/venuspcs/cybershield/releases/download/v1.5.0/CyberShield-1.5.0-x86_64.flatpak",
           "sha256": "6bb1ed53ba14960ddeec492fe275154736060fc2a49ef042dbff6b331464724e",
           "size": 52346984
+        },
+        {
+          "name": "CyberShield-1.5.0-windows-x64.zip",
+          "platform": "windows",
+          "arch": "x64",
+          "format": "zip",
+          "url": "https://github.com/venuspcs/cybershield/releases/download/v1.5.0/CyberShield-1.5.0-windows-x64.zip",
+          "sha256": "579e13d5f310dc69db6b46299cf3323fd8f3f11a7bd65f7447f19aa7bcb01600",
+          "size": 43783795
+        },
+        {
+          "name": "CyberShield-1.5.0-windows-arm64.zip",
+          "platform": "windows",
+          "arch": "arm64",
+          "format": "zip",
+          "url": "https://github.com/venuspcs/cybershield/releases/download/v1.5.0/CyberShield-1.5.0-windows-arm64.zip",
+          "sha256": "604b4fa0c0152ff39ad1b2aaaf03b0fdfcb0b09a65643021020f1f0a5e1a6b49",
+          "size": 36084053
         }
       ],
       "license": "Free",
@@ -729,7 +815,7 @@
       "link_checked": {
         "url": "https://x.ai/bot/yHpOpnKCYx6tHMzx3f532",
         "status": 200,
-        "at": "2026-12-29T03:33:38-06:00"
+        "at": "2026-12-29T15:00:29-06:00"
       }
     },
     {
@@ -760,7 +846,7 @@
       "link_checked": {
         "url": "https://x.ai/bot/JKsT95KRynua4YyATH5s9",
         "status": 200,
-        "at": "2026-12-29T03:33:38-06:00"
+        "at": "2026-12-29T15:00:29-06:00"
       }
     },
     {
@@ -791,7 +877,7 @@
       "link_checked": {
         "url": "https://x.ai/bot/yy7QXqKDYurYyBeGqRJBR",
         "status": 200,
-        "at": "2026-12-29T03:33:38-06:00"
+        "at": "2026-12-29T15:00:29-06:00"
       }
     },
     {
@@ -822,7 +908,7 @@
       "link_checked": {
         "url": "https://x.ai/bot/bq4aupojzcobECOjLvE72",
         "status": 200,
-        "at": "2026-12-29T03:33:38-06:00"
+        "at": "2026-12-29T15:00:29-06:00"
       }
     },
     {
@@ -853,7 +939,7 @@
       "link_checked": {
         "url": "https://x.ai/bot/kLUNPo12JNsf-YBX5mvoC",
         "status": 200,
-        "at": "2026-12-29T03:33:39-06:00"
+        "at": "2026-12-29T15:00:30-06:00"
       }
     },
     {
@@ -884,7 +970,7 @@
       "link_checked": {
         "url": "https://x.ai/bot/cE9CMEzmEuYQ44R6BHe6I",
         "status": 200,
-        "at": "2026-12-29T03:33:39-06:00"
+        "at": "2026-12-29T15:00:30-06:00"
       }
     },
     {
@@ -915,7 +1001,7 @@
       "link_checked": {
         "url": "https://x.ai/bot/pTNOZAFpLvRSIuxxSmO7C",
         "status": 200,
-        "at": "2026-12-29T03:33:39-06:00"
+        "at": "2026-12-29T15:00:30-06:00"
       }
     },
     {
@@ -988,7 +1074,7 @@
       "link_checked": {
         "url": "https://x.ai/bot/dH5CZQmbJz6h_XJH8trBT",
         "status": 200,
-        "at": "2026-12-29T03:33:40-06:00"
+        "at": "2026-12-29T15:00:31-06:00"
       }
     },
     {
@@ -1061,7 +1147,7 @@
       "link_checked": {
         "url": "https://x.ai/bot/Vg9xr7DaUm4Ugs7BvmmAV",
         "status": 200,
-        "at": "2026-12-29T03:33:41-06:00"
+        "at": "2026-12-29T15:00:31-06:00"
       }
     },
     {
@@ -1092,7 +1178,7 @@
       "link_checked": {
         "url": "https://x.ai/bot/E-QnTP06ULAY9iZzBJXYE",
         "status": 200,
-        "at": "2026-12-29T03:33:41-06:00"
+        "at": "2026-12-29T15:00:32-06:00"
       }
     },
     {
@@ -1123,7 +1209,7 @@
       "link_checked": {
         "url": "https://x.ai/bot/Xa3YvFBzmCfo9EaiBms5L",
         "status": 200,
-        "at": "2026-12-29T03:33:41-06:00"
+        "at": "2026-12-29T15:00:32-06:00"
       }
     },
     {
@@ -1154,7 +1240,7 @@
       "link_checked": {
         "url": "https://x.ai/bot/fdMyvb4eBJvQeFMeiq4Uu",
         "status": 200,
-        "at": "2026-12-29T03:33:41-06:00"
+        "at": "2026-12-29T15:00:32-06:00"
       }
     },
     {
@@ -1185,7 +1271,7 @@
       "link_checked": {
         "url": "https://x.ai/bot/rg_wKvCztPlktXIWnp_pJ",
         "status": 200,
-        "at": "2026-12-29T03:33:42-06:00"
+        "at": "2026-12-29T15:00:32-06:00"
       }
     }
   ]

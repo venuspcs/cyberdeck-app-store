@@ -8,7 +8,7 @@ Richard Colbert, a disabled Navy vet, makes Cyberdeck App Store and Cyberdeck OS
 
 ## Features
 
-- **Cyberdeck category first.** The Cyberdeck category lists every release from the signed Unified Release System feed, grouped as Software, Operating system, Mobile / web apps, Browser extensions and Bots: AIME, CyberShield, CyberNAS, CyberVault, RootVault, LinMuse.ai, Humanity Ascends, Cyberdeck App Store, Cyberdeck OS, The Neighborhood for Android, The Neighborhood web app, Social Media Signature, X Analytics Returns and the bots.
+- **Cyberdeck category first.** The Cyberdeck category lists every release from the signed Unified Release System feed, grouped as Software, Operating system, Mobile / web apps, Browser extensions and Bots: AIME, CyberShield, CyberNAS, CyberVault, RootVault, LinMuse.ai, Cyberdeck Password Manager, Humanity Ascends, Cyberdeck App Store, Cyberdeck OS, The Neighborhood for Android, The Neighborhood web app, Social Media Signature, X Analytics Returns and the bots.
 - **Unified release feed.** The store checks the Ed25519 signature on `release-catalog.json` from the Unified Release System. It ships a signed copy and downloads the newest signed copy from the Unified Release System release on GitHub when it checks for updates. A feed that fails the signature check is ignored.
 - **Every repo in one view.** Categories browse Debian (APT) packages and Flatpak apps from Flathub side by side, with a source filter and one search box across all sources.
 - **Updates in one place.** App updates and system updates show together, and the Updates view lists every VeteranPrepper release with its latest version and the version on this device. Nothing installs until you choose an update button, and admin actions ask for your password only then.

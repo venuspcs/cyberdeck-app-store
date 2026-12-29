@@ -261,6 +261,39 @@
       }
     },
     {
+      "id": "cyberdeck-password-manager",
+      "name": "Cyberdeck Password Manager",
+      "suite": true,
+      "featured": true,
+      "category": "suite",
+      "kind": "flatpak",
+      "tagline": "Free, offline password manager for Linux",
+      "summary": "Cyberdeck Password Manager keeps logins, TOTP codes, passkeys, payment cards and Wi-Fi secrets in a local KDBX 4 vault. It imports directly from Chrome and Firefox, runs a Secret Service daemon in place of KWallet, adds browser extensions, and syncs over the local network. It uses no cloud account and no telemetry.",
+      "developer": "VeteranPrepper",
+      "license": "Free",
+      "homepage": "https://github.com/venuspcs/cyberdeck-password-manager",
+      "version": "1.0.0",
+      "flatpak_id": "org.cyberdeck.PasswordManager",
+      "icon": "🔑",
+      "color": "#0b5f8a",
+      "artifacts": {
+        "x86_64": {
+          "format": "flatpak-bundle",
+          "filename": "org.cyberdeck.PasswordManager.flatpak",
+          "url": "https://github.com/venuspcs/cyberdeck-password-manager/releases/download/v1.0.0/org.cyberdeck.PasswordManager.flatpak",
+          "sha256": "1b0b229daa27c2cce6c2e1a5f3377cc62e6e0521a8873c6339c7c51edea92ecb",
+          "size": 6246648
+        },
+        "aarch64": {
+          "format": "flatpak-bundle",
+          "filename": "org.cyberdeck.PasswordManager-aarch64.flatpak",
+          "url": "https://github.com/venuspcs/cyberdeck-password-manager/releases/download/v1.0.0/org.cyberdeck.PasswordManager-aarch64.flatpak",
+          "sha256": "87a32fa14d9857cb495f4e2f153a07bd1f9c2bfd6874d9d8b5e3c518c819c627",
+          "size": 5688824
+        }
+      }
+    },
+    {
       "id": "gimp",
       "name": "GIMP",
       "category": "graphics",
