@@ -82,8 +82,13 @@
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
     document.documentElement.setAttribute("data-theme-pref", pref);
     try { localStorage.setItem("cas-theme", pref); } catch (e) {}
-    var sel = document.getElementById("theme-select");
-    if (sel) sel.value = pref;
+    var btn = document.getElementById("theme-toggle");
+    if (btn) {
+      var lbl = dark ? "Light Mode" : "Dark Mode";
+      btn.textContent = lbl;
+      btn.setAttribute("aria-label", "Switch to " + lbl);
+      btn.title = "Switch to " + lbl;
+    }
   }
   mq.addEventListener("change", function () {
     if ((document.documentElement.getAttribute("data-theme-pref") || "system") === "system") applyTheme("system");
@@ -790,9 +795,10 @@
     });
   }
 
-  document.getElementById("theme-select").addEventListener("change", function (e) {
-    applyTheme(e.target.value);
-    api("/api/settings", { method: "POST", body: { theme: e.target.value } });
+  document.getElementById("theme-toggle").addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    api("/api/settings", { method: "POST", body: { theme: next } });
   });
   document.getElementById("whyfree").addEventListener("click", openWhy);
   var searchTimer = null;
