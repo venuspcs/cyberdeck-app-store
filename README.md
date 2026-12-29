@@ -23,23 +23,23 @@ Richard Colbert, a disabled Navy vet, makes Cyberdeck App Store and Cyberdeck OS
 
 ## Screenshots
 
-These screenshots show Cyberdeck App Store 1.0.2 running on Linux.
+These screenshots show Cyberdeck App Store 1.1.0 running on Linux.
 
 **Cyberdeck category, light mode.** The Cyberdeck category comes first and lists every VeteranPrepper release from the signed Unified Release System feed.
 
-![Cyberdeck App Store 1.0.2 on Linux, Cyberdeck category in light mode](https://raw.githubusercontent.com/venuspcs/cyberdeck-app-store/main/screenshots/linux-cyberdeck-category-light.png)
+![Cyberdeck App Store 1.1.0 on Linux, Cyberdeck category in light mode](https://raw.githubusercontent.com/venuspcs/cyberdeck-app-store/main/screenshots/linux-cyberdeck-category-light.png)
 
 **Cyberdeck category, dark mode.**
 
-![Cyberdeck App Store 1.0.2 on Linux, Cyberdeck category in dark mode](https://raw.githubusercontent.com/venuspcs/cyberdeck-app-store/main/screenshots/linux-cyberdeck-category-dark.png)
+![Cyberdeck App Store 1.1.0 on Linux, Cyberdeck category in dark mode](https://raw.githubusercontent.com/venuspcs/cyberdeck-app-store/main/screenshots/linux-cyberdeck-category-dark.png)
 
 **Updates, light mode.** App updates, system updates and every VeteranPrepper release show in one view.
 
-![Cyberdeck App Store 1.0.2 on Linux, Updates view in light mode](https://raw.githubusercontent.com/venuspcs/cyberdeck-app-store/main/screenshots/linux-updates-light.png)
+![Cyberdeck App Store 1.1.0 on Linux, Updates view in light mode](https://raw.githubusercontent.com/venuspcs/cyberdeck-app-store/main/screenshots/linux-updates-light.png)
 
 **Updates, dark mode.**
 
-![Cyberdeck App Store 1.0.2 on Linux, Updates view in dark mode](https://raw.githubusercontent.com/venuspcs/cyberdeck-app-store/main/screenshots/linux-updates-dark.png)
+![Cyberdeck App Store 1.1.0 on Linux, Updates view in dark mode](https://raw.githubusercontent.com/venuspcs/cyberdeck-app-store/main/screenshots/linux-updates-dark.png)
 
 ## Install
 
@@ -48,14 +48,14 @@ Download the packages from the [latest release](https://github.com/venuspcs/cybe
 ### Debian package (needs an admin password)
 
 ```sh
-sudo apt install ./cyberdeck-app-store_1.0.2_all.deb
+sudo apt install ./cyberdeck-app-store_1.1.0_all.deb
 ```
 
 ### User install (no admin password)
 
 ```sh
-tar -xzf cyberdeck-app-store-1.0.2-user.tar.gz
-cd cyberdeck-app-store-1.0.2
+tar -xzf cyberdeck-app-store-1.1.0-user.tar.gz
+cd cyberdeck-app-store-1.1.0
 ./install-user.sh
 ```
 
@@ -71,7 +71,7 @@ Open **Cyberdeck App Store** from the application menu, or run `cyberdeck-app-st
 ## Verify your download
 
 ```sh
-sha256sum -c cyberdeck-app-store-1.0.2-SHA256SUMS --ignore-missing
+sha256sum -c cyberdeck-app-store-1.1.0-SHA256SUMS --ignore-missing
 ```
 
 ## Command line
@@ -85,7 +85,7 @@ cyberdeck-app-store --check-updates
 
 ## Source
 
-`cyberdeck-app-store-1.0.2-source.tar.gz` holds the full source. To run it from the source folder:
+`cyberdeck-app-store-1.1.0-source.tar.gz` holds the full source. To run it from the source folder:
 
 ```sh
 python3 -m cyberdeck_app_store --check-catalog
@@ -101,3 +101,9 @@ GPL-3.0-or-later. See [LICENSE](LICENSE).
 Cyberdeck App Store is free for everyone. Read why here: [Why It's Free!](https://www.veteranprepper.org/p/why-its-free.html)
 
 Website: https://www.veteranprepper.org
+
+## Screenshots (Design Playbook v1.1.0)
+
+| Light Mode | Dark Mode |
+| --- | --- |
+| ![Cyberdeck App Store Light](docs/screenshots/design-playbook-gate/main-light-1280.png) | ![Cyberdeck App Store Dark](docs/screenshots/design-playbook-gate/main-dark-1280.png) |
