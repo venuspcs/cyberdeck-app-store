@@ -1,6 +1,6 @@
 {
   "schema": "unified-release-catalog/1",
-  "generated_at": "2026-12-29T15:00:38-06:00",
+  "generated_at": "2026-12-30T00:26:00Z",
   "publisher": "VeteranPrepper",
   "why_its_free": "https://www.veteranprepper.org/p/why-its-free.html",
   "signature": {
@@ -576,35 +576,35 @@
         "linux",
         "windows"
       ],
-      "version": "2.0.0",
+      "version": "2.0.2",
       "repo": "https://github.com/venuspcs/cyberdeck-os",
       "homepage": "https://www.veteranprepper.org/p/cyberdeck-os.html",
-      "download_url": "https://github.com/venuspcs/cyberdeck-os/releases/download/v2.0.0/Cyberdeck-OS-2.0-WSL2-Setup.exe",
+      "download_url": "https://github.com/venuspcs/cyberdeck-os/releases/download/v2.0.2/Cyberdeck-OS-2.0.2-WSL2-Setup.exe",
       "install_method": "Download the ISO from the Cyberdeck OS page, or install the WSL2 edition on Windows",
       "update_check": {
         "method": "github-release",
         "repo": "venuspcs/cyberdeck-os",
-        "latest_version": "2.0.0"
+        "latest_version": "2.0.2"
       },
-      "sha256": "c873bc0508717b3a7fdc4c2c1e285ea576c09a741590403b77edf59d5655797e",
+      "sha256": "fbb2fce6ccf9a936f244f1ac283e59debb30277ae07359b8810a3819784ad688",
       "artifacts": [
         {
-          "name": "Cyberdeck-OS-2.0-wsl-amd64.wsl",
+          "name": "Cyberdeck-OS-2.0.2-wsl-amd64.wsl",
           "platform": "windows",
           "arch": "amd64",
           "format": "wsl",
-          "url": "https://github.com/venuspcs/cyberdeck-os/releases/download/v2.0.0/Cyberdeck-OS-2.0-wsl-amd64.wsl",
-          "sha256": "128446d7f7931a8068986f1c4d201afb8ce1f2cf1f02db584328054bf291b4a8",
-          "size": 1473645641
+          "url": "https://github.com/venuspcs/cyberdeck-os/releases/download/v2.0.2/Cyberdeck-OS-2.0.2-wsl-amd64.wsl",
+          "sha256": "454f941e2c3dfa1417b3b3527832083711dce3989733fa61ca7c08a8cbe56e91",
+          "size": 1568192215
         },
         {
-          "name": "Cyberdeck-OS-2.0-WSL2-Setup.exe",
+          "name": "Cyberdeck-OS-2.0.2-WSL2-Setup.exe",
           "platform": "windows",
           "arch": "x64",
           "format": "exe",
-          "url": "https://github.com/venuspcs/cyberdeck-os/releases/download/v2.0.0/Cyberdeck-OS-2.0-WSL2-Setup.exe",
-          "sha256": "c873bc0508717b3a7fdc4c2c1e285ea576c09a741590403b77edf59d5655797e",
-          "size": 176949
+          "url": "https://github.com/venuspcs/cyberdeck-os/releases/download/v2.0.2/Cyberdeck-OS-2.0.2-WSL2-Setup.exe",
+          "sha256": "fbb2fce6ccf9a936f244f1ac283e59debb30277ae07359b8810a3819784ad688",
+          "size": 177070
         }
       ],
       "license": "Free (GPLv3)",
@@ -613,9 +613,9 @@
         "suite": true,
         "kind": "link"
       },
-      "release_tag": "v2.0.0",
-      "release_url": "https://github.com/venuspcs/cyberdeck-os/releases/tag/v2.0.0",
-      "published_at": "2026-12-18T00:01:26Z",
+      "release_tag": "v2.0.2",
+      "release_url": "https://github.com/venuspcs/cyberdeck-os/releases/tag/v2.0.2",
+      "published_at": "2026-12-30T00:26:00Z",
       "prerelease": false
     },
     {
